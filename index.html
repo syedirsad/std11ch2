@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Physics Bilingual Quiz</title>
+    <!-- MathJax for rendering LaTeX equations -->
+    <script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script>
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+                inlineMath: [['$','$'], ['\\(','\\)']],
+                displayMath: [['$$','$$'], ['\\[','\\]']],
+                processEscapes: true
+            },
+            "HTML-CSS": { fonts: ["TeX"] }
+        });
+    </script>
+    <style>
+        /* Cosmic Theme Variables */
+        :root {
+            --cosmic-dark: #0f172a;
+            --cosmic-purple: #7e22ce;
+            --cosmic-blue: #3b82f6;
+            --cosmic-pink: #ec4899;
+            --cosmic-indigo: #6366f1;
+            --cosmic-light: #cbd5e1;
+            --cosmic-bright: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--cosmic-dark), #1e293b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--cosmic-bright);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cosmic Background Elements */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 4s) infinite var(--delay, 0s);
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0.15;
+        }
+
+        /* Physics Elements */
+        .physics-element {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background: linear-gradient(90deg, var(--cosmic-purple), var(--cosmic-indigo));
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Physics Wave */
+        .physics-wave {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120"><path fill="rgba(15, 23, 42, 0.8)" fill-opacity="1" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+        }
+
+        /* Quiz Controls */
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .question-count {
+            background: rgba(124, 58, 237, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .language-toggle {
+            background: rgba(59, 130, 246, 0.2);
+            border: none;
+            color: var(--cosmic-bright);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Question Styling */
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--cosmic-blue);
+        }
+
+        /* Options Styling */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option:hover {
+            transform: translateY(-3px);
+            background: rgba(59, 130, 246, 0.3);
+            border-color: var(--cosmic-blue);
+        }
+
+        .option.selected {
+            background: rgba(124, 58, 237, 0.4);
+            border-color: var(--cosmic-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .option-key {
+            font-weight: bold;
+            margin-right: 12px;
+            color: var(--cosmic-blue);
+            background: rgba(15, 23, 42, 0.7);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Button Styling */
+        .action-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--cosmic-purple), var(--cosmic-pink));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(124, 58, 237, 0.6);
+        }
+
+        .action-button:disabled {
+            background: rgba(100, 100, 100, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Result Screen */
+        .result-container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .result-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--cosmic-blue);
+        }
+
+        .score-display {
+            font-size: 5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--cosmic-blue), var(--cosmic-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 30px 0;
+            text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Community Links */
+        .community-section {
+            margin-top: 30px;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .community-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--cosmic-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .community-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .community-link {
+            display: flex;
+            align-items: center;
+            background: rgba(59, 130, 246, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--cosmic-light);
+            transition: all 0.3s ease;
+        }
+
+        .community-link:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .community-link i {
+            margin-right: 8px;
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .app-logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--cosmic-blue), var(--cosmic-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 60px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .app-logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .app-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--cosmic-blue), var(--cosmic-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .app-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Physics Formulas */
+        .formula {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.05;
+            font-weight: bold;
+            z-index: -1;
+            transform: rotate(var(--rotation, 0deg));
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .score-display {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .app-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div class="cosmic-bg" id="cosmic-bg"></div>
+    
+    <!-- Physics Formulas -->
+    <div class="formula" style="top: 10%; left: 5%;">F=ma</div>
+    <div class="formula" style="top: 15%; right: 10%; --rotation: 15deg;">E=mc²</div>
+    <div class="formula" style="bottom: 20%; left: 8%; --rotation: -10deg;">v=u+at</div>
+    <div class="formula" style="bottom: 15%; right: 7%; --rotation: 5deg;">s=ut+½at²</div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <div class="header">
+            <h1>NEET Physics Bilingual Quiz</h1>
+            <p>Test your knowledge in Gujarati and English</p>
+            <div class="physics-wave"></div>
+        </div>
+        
+        <div class="content" id="quiz-content">
+            <!-- Quiz will be rendered here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Quiz data containing all 80 questions in both Gujarati and English
+        const quizData = [
+            {
+                "question_number": 1,
+                "gujarati": {
+                    "question_text": "ભૌતિકવિજ્ઞાન કઈ શાખામાં ગતિનો અભ્યાસ તેના કારણોને ધ્યાનમાં લીધા સિવાય કરવામાં આવે છે ?",
+                    "options": {
+                        "a": "સ્થિરશાસ્ત્ર",
+                        "b": "ગતિવિજ્ઞાન",
+                        "c": "શુદ્ધ ગતિવિજ્ઞાન",
+                        "d": "તરલ ગતિશાસ્ત્ર"
+                    }
+                },
+                "english": {
+                    "question_text": "In which branch of physics is the study of motion carried out without considering its causes?",
+                    "options": {
+                        "a": "Statics",
+                        "b": "Dynamics",
+                        "c": "Kinematics",
+                        "d": "Fluid Dynamics"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 2,
+                "gujarati": {
+                    "question_text": "માર્ગ પર ગતિ કરતી કારને ને સાપેક્ષ સ્થિર ગણી શકાય.",
+                    "options": {
+                        "a": "જમીન સાથે સંકળાયેલ નિર્દેશ ફ્રેમ",
+                        "b": "કારમાં બેસેલ વ્યક્તિ સાથે સંકળાયેલ નિર્દેશ ફ્રેમ",
+                        "c": "કારની બહારની વ્યક્તિ સાથે સંકળાયેલ નિર્દેશ ફ્રેમ",
+                        "d": "આમાંથી એક પણ નહિ."
+                    }
+                },
+                "english": {
+                    "question_text": "A car moving on the road can be considered stationary relative to what?",
+                    "options": {
+                        "a": "Frame of reference associated with the ground",
+                        "b": "Frame of reference associated with a person sitting in the car",
+                        "c": "Frame of reference associated with a person outside the car",
+                        "d": "None of these"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 3,
+                "gujarati": {
+                    "question_text": "એક વિદ્યાર્થી પોતાના ઘરેથી 50 m ઉત્તર દિશામાં ગતિ કરીને પૂર્વ તરફ વળે છે. પૂર્વ દિશામાં 40 m અંતર કાપ્યા બાદ 20 m દક્ષિણ દિશામાં ચાલીને પોતાની શાળાએ પહોંચે છે, તો તેનું સ્થાનાંતર ગણો.",
+                    "options": {
+                        "a": "50 m",
+                        "b": "110 m",
+                        "c": "80 m",
+                        "d": "40 m"
+                    }
+                },
+                "english": {
+                    "question_text": "A student moves 50 m north from his home and then turns east. After covering 40 m in the east direction, he walks 20 m south to reach his school. Calculate his displacement.",
+                    "options": {
+                        "a": "50 m",
+                        "b": "110 m",
+                        "c": "80 m",
+                        "d": "40 m"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 4,
+                "gujarati": {
+                    "question_text": "એક વ્યક્તિ 'a' મીટર બાજુવાળા ચોરસ બગીચામાં બગીચાના સીમાવર્તી વિસ્તારમાં ચાલે છે. દોઢ આંટો પૂરો કરતાં તેણે કાપેલ અંતર અને સ્થાનાંતરનો ગુણોત્તર શોધો.",
+                    "options": {
+                        "a": "$\\sqrt{3}:2$",
+                        "b": "$1:2\\sqrt{3}$",
+                        "c": "$1:3\\sqrt{2}$",
+                        "d": "$3\\sqrt{2}:1$"
+                    }
+                },
+                "english": {
+                    "question_text": "A person walks along the boundary of a square garden with side 'a' meters. Find the ratio of the distance covered to the displacement after completing one and a half rounds.",
+                    "options": {
+                        "a": "$\\sqrt{3}:2$",
+                        "b": "$1:2\\sqrt{3}$",
+                        "c": "$1:3\\sqrt{2}$",
+                        "d": "$3\\sqrt{2}:1$"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 5,
+                "gujarati": {
+                    "question_text": "એક કણની અચળ પ્રવેગી ગતિ દરમિયાન તેનો p q અને r સમયગાળામાં સરેરાશ વેગ અનુક્રમે x, y અને z છે, તો $\\frac{x-y}{y-z}\\iff$",
+                    "options": {
+                        "a": "$\\frac{p-q}{q-r}$",
+                        "b": "$\\frac{p-q}{p+r}$",
+                        "c": "$\\frac{p+q}{q-r}$",
+                        "d": "$\\frac{p+q}{q+r}$"
+                    }
+                },
+                "english": {
+                    "question_text": "During the uniformly accelerated motion of a particle, its average velocities in time intervals p, q, and r are x, y, and z respectively. Then $\\frac{x-y}{y-z}\\iff$",
+                    "options": {
+                        "a": "$\\frac{p-q}{q-r}$",
+                        "b": "$\\frac{p-q}{p+r}$",
+                        "c": "$\\frac{p+q}{q-r}$",
+                        "d": "$\\frac{p+q}{q+r}$"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 6,
+                "gujarati": {
+                    "question_text": "સુરેખ માર્ગ AB પર એક કાર ચોથા ભાગનું અંતર $40~m/s$ વેગથી બીજું અડધું અંતર $80~m/s$ વેગથી અને બાકીનું અંતર 120 m/ s વેગથી શરૂ કરે છે, તો સમગ્ર મુસાફરી દરમિયાન તેની સરેરાશ ઝડપ ગણો.",
+                    "options": {
+                        "a": "$49.26~m/s$",
+                        "b": "$90.46~m/s$",
+                        "c": "$68.57~m/s$",
+                        "d": "$54.26~m/s$"
+                    }
+                },
+                "english": {
+                    "question_text": "On a straight road AB, a car covers one-fourth of the distance at $40~m/s$, the next half at $80~m/s$, and the remaining distance at $120~m/s$. Calculate its average speed during the entire journey.",
+                    "options": {
+                        "a": "$49.26~m/s$",
+                        "b": "$90.46~m/s$",
+                        "c": "$68.57~m/s$",
+                        "d": "$54.26~m/s$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 7,
+                "gujarati": {
+                    "question_text": "પદાર્થે કાપેલ અંતર અને તેના સ્થાનાંતરના મૂલ્યનો ગુણોત્તર",
+                    "options": {
+                        "a": "હંમેશાં 1 હોય છે.",
+                        "b": "હંમેશાં 1 થી ઓછો હોય છે.",
+                        "c": "હંમેશાં 1 કરતાં વધુ હોય છે.",
+                        "d": "1 અથવા 1 થી વધુ હોય છે."
+                    }
+                },
+                "english": {
+                    "question_text": "The ratio of the distance covered by an object to the magnitude of its displacement is",
+                    "options": {
+                        "a": "always 1.",
+                        "b": "always less than 1.",
+                        "c": "always greater than 1.",
+                        "d": "1 or greater than 1."
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 8,
+                "gujarati": {
+                    "question_text": "એક દારૂડિયો સીધા રસ્તા પર 5 પગલાં આગળ અને પછી 3 પગલાં પાછળ જાય છે. 1 પગલું 1 મીટરનું છે અને 1 સેકન્ડમાં પૂરું થાય છે. દારૂડિયાથી 11 મીટર દૂર એક ખાડો છે. કેટલા સમયમાં તે આ ખાડામાં પડશે ?",
+                    "options": {
+                        "a": "21 s",
+                        "b": "29 s",
+                        "c": "31 s",
+                        "d": "37 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A drunkard walks on a straight road, taking 5 steps forward and then 3 steps backward. Each step is 1 meter long and takes 1 second. There is a pit 11 meters away from the drunkard. In what time will he fall into the pit?",
+                    "options": {
+                        "a": "21 s",
+                        "b": "29 s",
+                        "c": "31 s",
+                        "d": "37 s"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 9,
+                "gujarati": {
+                    "question_text": "વાહનનું સ્પીડોમીટર ઝડપ એકમમાં દર્શાવે છે.",
+                    "options": {
+                        "a": "m $s^{-1}$",
+                        "b": "$km~h^{-1}$",
+                        "c": "cm $s^{-1}$",
+                        "d": "$km~min^{-1}$"
+                    }
+                },
+                "english": {
+                    "question_text": "The speedometer of a vehicle shows speed in units of",
+                    "options": {
+                        "a": "m $s^{-1}$",
+                        "b": "$km~h^{-1}$",
+                        "c": "cm $s^{-1}$",
+                        "d": "$km~min^{-1}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 10,
+                "gujarati": {
+                    "question_text": "એક કણનો વેગ $v=2t+3t^{2}$ સમીકરણથી મળે છે, તો $t=1$ s થી $t=2$ s દરમિયાન કણે કાપેલું અંતર શોધો.",
+                    "options": {
+                        "a": "5 m",
+                        "b": "10 m",
+                        "c": "12 m",
+                        "d": "15 m"
+                    }
+                },
+                "english": {
+                    "question_text": "The velocity of a particle is given by the equation $v=2t+3t^{2}$. Find the distance covered by the particle during the time interval from $t=1$ s to $t=2$ s.",
+                    "options": {
+                        "a": "5 m",
+                        "b": "10 m",
+                        "c": "12 m",
+                        "d": "15 m"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 11,
+                "gujarati": {
+                    "question_text": "એક કણનો વેગ v = 4t(1 - 2t) છે, તો કયા સમયે તેનો વેગ મહત્તમ હશે ?",
+                    "options": {
+                        "a": "0.25 s",
+                        "b": "1 s",
+                        "c": "0.45 s",
+                        "d": "4 s"
+                    }
+                },
+                "english": {
+                    "question_text": "The velocity of a particle is v = 4t(1 - 2t). At what time will its velocity be maximum?",
+                    "options": {
+                        "a": "0.25 s",
+                        "b": "1 s",
+                        "c": "0.45 s",
+                        "d": "4 s"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 12,
+                "gujarati": {
+                    "question_text": "એક કણનું સ્થાનાંતર $x=ae^{-Pt}+be^{qt}\\hat{\\Theta}$. અહીં a, b, p અને q ધન અચળ છે, તો કણનો વેગ",
+                    "options": {
+                        "a": "સમય સાથે વધતો જશે",
+                        "b": "p અને q પર આધારિત નથી.",
+                        "c": "જો $p=q$ થશે તો શૂન્ય થશે.",
+                        "d": "સમય સાથે ઘટતો જશે."
+                    }
+                },
+                "english": {
+                    "question_text": "The displacement of a particle is $x=ae^{-Pt}+be^{qt}\\hat{\\Theta}$. Here a, b, p, and q are positive constants. Then the velocity of the particle",
+                    "options": {
+                        "a": "will increase with time",
+                        "b": "does not depend on p and q.",
+                        "c": "will be zero if $p=q$.",
+                        "d": "will decrease with time."
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 13,
+                "gujarati": {
+                    "question_text": "એક પદાર્થની ગતિનું વર્ણન સમીકરણથી કરવામાં આવે છે. પદાર્થ $t=0$ સમયે સ્થિર છે, તો પદાર્થના વેગ $\\frac{dv}{dt}=4-2v$ અને સમય વચ્ચેનો સંબંધ શોધો.",
+                    "options": {
+                        "a": "$2(1-e^{-2t})$",
+                        "b": "$2(1+e^{-2t})$",
+                        "c": "$1-e^{-2t}$",
+                        "d": "$1+e^{-2t}$"
+                    }
+                },
+                "english": {
+                    "question_text": "The motion of an object is described by the equation $\\frac{dv}{dt}=4-2v$. The object is at rest at $t=0$. Find the relation between the velocity of the object and time.",
+                    "options": {
+                        "a": "$2(1-e^{-2t})$",
+                        "b": "$2(1+e^{-2t})$",
+                        "c": "$1-e^{-2t}$",
+                        "d": "$1+e^{-2t}$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 14,
+                "gujarati": {
+                    "question_text": "સ્થિર અવસ્થામાંથી ગતિની શરૂઆત કરતી કાર $0.5~m/s^{2}$ પ્રવેગથી ગતિ કરતાં $18~km/h$ નો વેગ પ્રાપ્ત કરે છે. ત્યારબાદ કાર 4 kmનું અંતર અચળ વેગથી કાપે છે અને પછી $0.2~m/s^{2}$ ના પ્રતિવેગથી ગતિ કરે છે. સ્થિર અવસ્થામાં ગતિની શરૂઆત કરનાર આ કારે ફરીથી સ્થિર થવા માટે લીધેલ સમય ગણો.",
+                    "options": {
+                        "a": "853 s",
+                        "b": "800 s",
+                        "c": "855 s",
+                        "d": "835 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A car starting from rest accelerates at $0.5~m/s^{2}$ to attain a velocity of $18~km/h$. Then the car covers a distance of 4 km with constant velocity and then decelerates at $0.2~m/s^{2}$. Calculate the total time taken for the car, which started from rest, to come to rest again.",
+                    "options": {
+                        "a": "853 s",
+                        "b": "800 s",
+                        "c": "855 s",
+                        "d": "835 s"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 15,
+                "gujarati": {
+                    "question_text": "એક કણનો વેગ V(x) = 3x - 4x છે; જ્યાં x અંતર છે, તો કણનો પ્રવેગ શોધો.",
+                    "options": {
+                        "a": "$(3x^{2}-4x)(6x-4)$",
+                        "b": "$6(3x^{2}-4x)$",
+                        "c": "$(6x-4)$",
+                        "d": "$(3x^{2}-4x)6x$"
+                    }
+                },
+                "english": {
+                    "question_text": "The velocity of a particle is V(x) = 3x - 4x, where x is the distance. Find the acceleration of the particle.",
+                    "options": {
+                        "a": "$(3x^{2}-4x)(6x-4)$",
+                        "b": "$6(3x^{2}-4x)$",
+                        "c": "$(6x-4)$",
+                        "d": "$(3x^{2}-4x)6x$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 16,
+                "gujarati": {
+                    "question_text": "એક કણની ગતિ $x=at+bt^{2}$ સમીકરણ દ્વારા આપવામાં આવેલ છે; જ્યાં $a=15~cm~s^{-1}$ અને b = 3 cm s-2 છે, તો $t=3$ s સમયે તેનો વેગ શોધો.",
+                    "options": {
+                        "a": "33",
+                        "b": "18",
+                        "c": "16",
+                        "d": "32"
+                    }
+                },
+                "english": {
+                    "question_text": "The motion of a particle is given by the equation $x=at+bt^{2}$, where $a=15~cm~s^{-1}$ and b = 3 cm s-2. Find its velocity at $t=3$ s.",
+                    "options": {
+                        "a": "33",
+                        "b": "18",
+                        "c": "16",
+                        "d": "32"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 17,
+                "gujarati": {
+                    "question_text": "પદાર્થની નિયમિત ગતિ માટે નીચેના પૈકી કયું વિધાન સાચું છે ?",
+                    "options": {
+                        "a": "તેની ઝડપ શૂન્ય છે.",
+                        "b": "તેનો પ્રવેગ શૂન્ય હોય છે.",
+                        "c": "તેનો પ્રવેગ વેગની વિરુદ્ધ દિશામાં હોય છે.",
+                        "d": "તેની ઝડપમાં ફેરફાર થઈ શકે."
+                    }
+                },
+                "english": {
+                    "question_text": "Which of the following statements is true for the uniform motion of an object?",
+                    "options": {
+                        "a": "Its speed is zero.",
+                        "b": "Its acceleration is zero.",
+                        "c": "Its acceleration is in the opposite direction to its velocity.",
+                        "d": "Its speed can change."
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 18,
+                "gujarati": {
+                    "question_text": "એક ગતિમાન પદાર્થનું સ્થાનાંતર સમયના ઘનના સમપ્રમાણમાં છે, તો આ પદાર્થનો પ્રવેગ...",
+                    "options": {
+                        "a": "સમય સાથે વધે.",
+                        "b": "સમય સાથે ઘટે.",
+                        "c": "શૂન્યેતર અચળ હોય.",
+                        "d": "શૂન્ય હશે."
+                    }
+                },
+                "english": {
+                    "question_text": "The displacement of a moving object is proportional to the cube of time. Then the acceleration of this object...",
+                    "options": {
+                        "a": "increases with time.",
+                        "b": "decreases with time.",
+                        "c": "is a non-zero constant.",
+                        "d": "will be zero."
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 19,
+                "gujarati": {
+                    "question_text": "સુરેખમાર્ગ પર ગતિ કરતા પદાર્થ માટે નીચેના પૈકી કયું વિધાન ખોટું છે ?",
+                    "options": {
+                        "a": "જો ગતિ પ્રવેગી હોય, તો સ્થાનાંતર વિરુદ્ધ સમયનો આલેખ પરવલય હોય.",
+                        "b": "જો ગતિ અચળ પ્રવેગી ગતિ હોય, તો વેગ વિરુદ્ધ સમયનો આલેખ સુરેખ મળે.",
+                        "c": "જો પદાર્થ નિયમિત ગતિ કરતો હોય, તો સ્થાનાંતર વિરુદ્ધ સમયનો આલેખ સુરેખ મળે.",
+                        "d": "નિયમિત ગતિ માટે વેગ વિરુદ્ધ સમયનો આલેખ પરવલય મળે."
+                    }
+                },
+                "english": {
+                    "question_text": "Which of the following statements is false for an object moving on a straight path?",
+                    "options": {
+                        "a": "If the motion is accelerated, the displacement versus time graph is a parabola.",
+                        "b": "If the motion is uniformly accelerated, the velocity versus time graph is a straight line.",
+                        "c": "If the object is in uniform motion, the displacement versus time graph is a straight line.",
+                        "d": "For uniform motion, the velocity versus time graph is a parabola."
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 20,
+                "gujarati": {
+                    "question_text": "એક પદાર્થ સ્થિર અવસ્થામાંથી બિંદુ A આગળથી ગતિની શરૂઆત કરે છે અને $a=p-qx$ પ્રવેગની અસર હેઠળ ગતિ કરે છે; હશે. જ્યાં p અને q અચળાંક છે અને x A બિંદુથી સ્થાનાંતર છે. આ પદાર્થ સ્થિર થાય ત્યાં સુધીમાં તેનો મહત્તમ વેગ",
+                    "options": {
+                        "a": "$\\frac{p}{q}$",
+                        "b": "$\\frac{p}{\\sqrt{q}}$",
+                        "c": "$\\frac{q}{p}$",
+                        "d": "$\\frac{\\sqrt{q}}{p}$"
+                    }
+                },
+                "english": {
+                    "question_text": "An object starts its motion from rest at point A and moves under the influence of acceleration $a=p-qx$, where p and q are constants and x is the displacement from point A. The maximum velocity of this object until it comes to rest will be",
+                    "options": {
+                        "a": "$\\frac{p}{q}$",
+                        "b": "$\\frac{p}{\\sqrt{q}}$",
+                        "c": "$\\frac{q}{p}$",
+                        "d": "$\\frac{\\sqrt{q}}{p}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 21,
+                "gujarati": {
+                    "question_text": "એક પરિમાણમાં ગતિ કરતા એક કણ માટે વેગ અને સ્થાનનો સંબંધ V(x) = 3X-2 છે, તો પદાર્થનો પ્રવેગ થાય.",
+                    "options": {
+                        "a": "$15nx^{-2n-1}$",
+                        "b": "$-18nx^{-4n-1}$",
+                        "c": "$-15nx^{-2n+1}$",
+                        "d": "$-18nx^{-4n+1}$"
+                    }
+                },
+                "english": {
+                    "question_text": "For a particle moving in one dimension, the relation between velocity and position is V(x) = 3X-2. Then the acceleration of the object is.",
+                    "options": {
+                        "a": "$15nx^{-2n-1}$",
+                        "b": "$-18nx^{-4n-1}$",
+                        "c": "$-15nx^{-2n+1}$",
+                        "d": "$-18nx^{-4n+1}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 22,
+                "gujarati": {
+                    "question_text": "સુરેખ ગતિ કરતા એક કણના સ્થાનાંતર અને સમય વચ્ચેનો સંબંધ $x^{2}=3t^{2}+4~t9$, તો તેનો પ્રવેગ નીચેના પૈકી કોની પર આધાર રાખે છે ?",
+                    "options": {
+                        "a": "$\\frac{1}{x}-\\frac{1}{x^{2}}$",
+                        "b": "$\\frac{1}{x^{3}}$",
+                        "c": "$-\\frac{t}{x^{2}}$",
+                        "d": "$\\frac{1}{x}-\\frac{t^{2}}{x^{3}}$"
+                    }
+                },
+                "english": {
+                    "question_text": "The relation between the displacement and time of a particle moving in a straight line is $x^{2}=3t^{2}+4~t9$. Then its acceleration depends on which of the following?",
+                    "options": {
+                        "a": "$\\frac{1}{x}-\\frac{1}{x^{2}}$",
+                        "b": "$\\frac{1}{x^{3}}$",
+                        "c": "$-\\frac{t}{x^{2}}$",
+                        "d": "$\\frac{1}{x}-\\frac{t^{2}}{x^{3}}$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 23,
+                "gujarati": {
+                    "question_text": "સુરેખ માર્ગ પર ગતિ કરતા એક પદાર્થ માટે વેગ વિરુદ્ધ સમયનો આલેખ આકૃતિમાં દર્શાવેલ છે. આલેખ મુજબ પદાર્થનું સ્થાનાંતર...",
+                    "options": {
+                        "a": "નિયમિત ગતિ દરમિયાન થતા સ્થાનાંતર કરતાં અચળ પ્રવેગી ગતિ દરમિયાન વધુ છે.",
+                        "b": "નિયમિત ગતિ દરમિયાન થતા સ્થાનાંતર કરતા અચળ પ્રવેગી ગતિ દરમિયાન ઓછું છે.",
+                        "c": "નિયમિત ગતિમાં થતા સ્થાનાંતર જેટલું જ પ્રવેગી ગતિ દરમિયાન છે.",
+                        "d": "નિયમિત ગતિ દરમિયાન શૂન્ય છે."
+                    }
+                },
+                "english": {
+                    "question_text": "For an object moving on a straight path, the velocity versus time graph is shown in the figure. According to the graph, the displacement of the object...",
+                    "options": {
+                        "a": "is more during uniformly accelerated motion than during uniform motion.",
+                        "b": "is less during uniformly accelerated motion than during uniform motion.",
+                        "c": "is the same during accelerated motion as during uniform motion.",
+                        "d": "is zero during uniform motion."
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 24,
+                "gujarati": {
+                    "question_text": "નીચેના પૈકી કયું વિધાન ખોટું છે ?",
+                    "options": {
+                        "a": "કોઈ પદાર્થનો કોઈ સમયે શૂન્ય વેગ હોય, તો તેનો અર્થ એવો નથી કે તેનો પ્રવેગ શૂન્ય છે.",
+                        "b": "ગતિના સમીકરણો અચળ પ્રવેગી ગતિ માટે જ સાચાં છે.",
+                        "c": "પ્રવેગની નિશાની (ધન કે ઋણ) દર્શાવે છે કે પદાર્થનો વેગ વધે છે કે ઘટે છે.",
+                        "d": "ઉપરોક્ત બધા જ"
+                    }
+                },
+                "english": {
+                    "question_text": "Which of the following statements is false?",
+                    "options": {
+                        "a": "If an object has zero velocity at some time, it does not mean that its acceleration is zero.",
+                        "b": "Equations of motion are true only for uniformly accelerated motion.",
+                        "c": "The sign of acceleration (positive or negative) indicates whether the velocity of the object increases or decreases.",
+                        "d": "All of the above"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 25,
+                "gujarati": {
+                    "question_text": "મુક્ત પતન કરતા પદાર્થ માટે પ્રથમ સેકન્ડ, દ્વિતીય સેકન્ડ, તૃતીય સેકન્ડ... n મી સેકન્ડમાં કાપેલ અંતર...",
+                    "options": {
+                        "a": "સમાંતર શ્રેણીમાં હોય છે.",
+                        "b": "સમગુણોત્તર શ્રેણીમાં હોય છે.",
+                        "c": "કોઈ નિશ્ચિત વ્યાખ્યાયિત શ્રેણીમાં નથી હોતા.",
+                        "d": "ક્રમિક પ્રાકૃતિક સંખ્યાઓના વર્ગમૂળના તફાવતને અનુરૂપ શ્રેણી બનાવે છે."
+                    }
+                },
+                "english": {
+                    "question_text": "For a freely falling object, the distance covered in the first second, second second, third second... nth second...",
+                    "options": {
+                        "a": "is in arithmetic progression.",
+                        "b": "is in geometric progression.",
+                        "c": "is not in any definite defined series.",
+                        "d": "forms a series corresponding to the difference of square roots of consecutive natural numbers."
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 26,
+                "gujarati": {
+                    "question_text": "એક પદાર્થ 8 m, 9 m અને 10 m સેકન્ડમાં અનુક્રમે 20 m, 22 m, અને 24 m અંતર કાપે છે, તો પદાર્થ ગતીની શરૂઆત...",
+                    "options": {
+                        "a": "સ્થિર અવસ્થામાંથી ગતિ શરૂ કરીને અચળ વેગી ગતિ કરે છે.",
+                        "b": "સ્થિર અવસ્થામાંથી ગતિ શરૂ કરીને અચળ પ્રવેગી ગતિ કરે છે.",
+                        "c": "અશૂન્ય વેગથી શરૂ કરીને અચળ પ્રવેગી ગતિ કરે છે.",
+                        "d": "અશૂન્ય વેગથી શરૂ કરીને અચળ વેગથી ગતિ કરે છે."
+                    }
+                },
+                "english": {
+                    "question_text": "An object covers distances of 20 m, 22 m, and 24 m in 8th, 9th, and 10th seconds respectively. Then the object's motion started...",
+                    "options": {
+                        "a": "from rest with constant velocity.",
+                        "b": "from rest with constant acceleration.",
+                        "c": "with non-zero velocity and constant acceleration.",
+                        "d": "with non-zero velocity and constant speed."
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 27,
+                "gujarati": {
+                    "question_text": "કોઈ ક્ષણે (t = 1 સમયે) એક કણનો વેગ 10 m/s છે. 3 s બાદ તેનો વેગ $16~m/s$ થાય છે, તો t = t થી 2 s પહેલાં તેનો વેગ કેટલો હશે ?",
+                    "options": {
+                        "a": "6",
+                        "b": "4",
+                        "c": "2",
+                        "d": "1"
+                    }
+                },
+                "english": {
+                    "question_text": "At some instant (t = 1 s), the velocity of a particle is 10 m/s. After 3 s, its velocity becomes $16~m/s$. What will be its velocity 2 s before t = t?",
+                    "options": {
+                        "a": "6",
+                        "b": "4",
+                        "c": "2",
+                        "d": "1"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 28,
+                "gujarati": {
+                    "question_text": "એક મોટરસાયકલ અને એક કાર એક સ્થળેથી એક જ સમયે એક જ દિશામાં ગતિની શરૂઆત કરે છે. મોટરસાયકલ તેનો વેગ 36 $km/h$ થાય ત્યાં સુધી 1 m/s² ના પ્રવેગથી ગતિ કરે છે. જ્યારે કાર તેનો વેગ 54 km/h થાય ત્યાં સુધી 0.5 m/ s²ના પ્રવેગથી ગતિ કરે છે, તો કેટલા સમય બાદ કાર, મોટરસાયકલ ઓવરટેક કરશે ?",
+                    "options": {
+                        "a": "20 s",
+                        "b": "25 s",
+                        "c": "30 s",
+                        "d": "35 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A motorcycle and a car start moving from the same place at the same time in the same direction. The motorcycle accelerates at 1 m/s² until its velocity reaches 36 km/h. While the car accelerates at 0.5 m/s² until its velocity reaches 54 km/h. After how much time will the car overtake the motorcycle?",
+                    "options": {
+                        "a": "20 s",
+                        "b": "25 s",
+                        "c": "30 s",
+                        "d": "35 s"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 29,
+                "gujarati": {
+                    "question_text": "પદાર્થ A સ્થિર અવસ્થામાં તેની ગતિની શરૂઆત $a_{1}$ પ્રવેગ સાથે કરે છે. બે સેકન્ડ બાદ પદાર્થ B સ્થિર અવસ્થામાંથી ગતિની શરૂઆત $a_{2}$ પ્રવેગથી કરે છે. Aની ગતિની શરૂઆત બાદ 5 મી સેકન્ડે જો પદાર્થ સમાન અંતર કાપે તો $a_{1}:a_{2}$ શોધો.",
+                    "options": {
+                        "a": "$5:9$",
+                        "b": "$5:7$",
+                        "c": "$9:5$",
+                        "d": "$9:7$"
+                    }
+                },
+                "english": {
+                    "question_text": "Object A starts its motion from rest with acceleration $a_{1}$. Two seconds later, object B starts its motion from rest with acceleration $a_{2}$. If the objects cover the same distance at the 5th second after A started its motion, find $a_{1}:a_{2}$.",
+                    "options": {
+                        "a": "$5:9$",
+                        "b": "$5:7$",
+                        "c": "$9:5$",
+                        "d": "$9:7$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 30,
+                "gujarati": {
+                    "question_text": "એક પદાર્થ સ્થિર અવસ્થામાંથી ગતિની શરૂઆત a પ્રવેગથી કરે છે. તો x અંતર કાપ્યા બાદ તેનો વેગ",
+                    "options": {
+                        "a": "$\\sqrt{2ax}$",
+                        "b": "2ax",
+                        "c": "$\\sqrt{\\frac{ax}{2}}$",
+                        "d": "$\\sqrt{ax}$"
+                    }
+                },
+                "english": {
+                    "question_text": "An object starts its motion from rest with acceleration a. Then its velocity after covering distance x is",
+                    "options": {
+                        "a": "$\\sqrt{2ax}$",
+                        "b": "2ax",
+                        "c": "$\\sqrt{\\frac{ax}{2}}$",
+                        "d": "$\\sqrt{ax}$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 31,
+                "gujarati": {
+                    "question_text": "એક પદાર્થનો $t=0$ સમયે વેગ 15 m/s છે. 5 સેકન્ડ બાદ તેનો વેગ $25~m/s$ થાય છે, તો $t=0$ થી 4 s પહેલાં તેનો વેગ કેટલો હશે ?",
+                    "options": {
+                        "a": "$23m~s^{-1}$",
+                        "b": "$7~m~s^{-1}$",
+                        "c": "$25~m~s^{-1}$",
+                        "d": "$15~m~s^{-1}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 32,
+                "gujarati": {
+                    "question_text": "એક પદાર્થ સ્થિર અવસ્થામાં તેની ગતિની અચળ પ્રવેગથી શરૂઆત કરે છે અને 10 s માં તેને વેગ 5 m/s થાય છે, તો છેલ્લી 2 s માં કાપેલું અંતર ગણો.",
+                    "options": {
+                        "a": "8 m",
+                        "b": "9 m",
+                        "c": "10 m",
+                        "d": "12 m"
+                    }
+                },
+                "english": {
+                    "question_text": "An object starts its motion from rest with constant acceleration and its velocity becomes 5 m/s in 10 s. Calculate the distance covered in the last 2 s.",
+                    "options": {
+                        "a": "8 m",
+                        "b": "9 m",
+                        "c": "10 m",
+                        "d": "12 m"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 33,
+                "gujarati": {
+                    "question_text": "બે ભિન્ન દળવાળા પદાર્થો ઊંચાઈ x અને y થી મુક્ત પતન કરે છે, તો આ અંતર કાપવા માટે તેમને લાગતા સમયનો ગુણોત્તર શોધો.",
+                    "options": {
+                        "a": "$x:y$",
+                        "b": "$y:x$",
+                        "c": "$\\sqrt{x}:\\sqrt{y}$",
+                        "d": "$x^{2}:y^{2}$"
+                    }
+                },
+                "english": {
+                    "question_text": "Two objects of different masses fall freely from heights x and y. Find the ratio of the time taken by them to cover these distances.",
+                    "options": {
+                        "a": "$x:y$",
+                        "b": "$y:x$",
+                        "c": "$\\sqrt{x}:\\sqrt{y}$",
+                        "d": "$x^{2}:y^{2}$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 34,
+                "gujarati": {
+                    "question_text": "શૂન્યાવકાશમાં પદાર્થનું મુક્તપતન ગતિ છે.",
+                    "options": {
+                        "a": "નિયમિત",
+                        "b": "અચળ પ્રવેગી",
+                        "c": "ચલ પ્રવેગી",
+                        "d": "અચળ ઝડપવાળી"
+                    }
+                },
+                "english": {
+                    "question_text": "Free fall of an object in vacuum is a motion.",
+                    "options": {
+                        "a": "uniform",
+                        "b": "uniformly accelerated",
+                        "c": "variably accelerated",
+                        "d": "constant speed"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 35,
+                "gujarati": {
+                    "question_text": "એક રિક્ષા 180 m ની મુસાફરી દરમિયાન તેની ઝડપ $30~m/s$ થી વધારીને $50~m/s$ કરે છે. આ દરમિયાન પ્રવેગ અચળ હોય, તો આ અંતર તેણે કટેલા સમયમાં કાપ્યું હશે ?",
+                    "options": {
+                        "a": "6.0 s",
+                        "b": "4.5 s",
+                        "c": "3.6 s",
+                        "d": "7.0 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A rickshaw increases its speed from $30~m/s$ to $50~m/s$ during a journey of 180 m. If the acceleration is constant during this, in what time would it have covered this distance?",
+                    "options": {
+                        "a": "6.0 s",
+                        "b": "4.5 s",
+                        "c": "3.6 s",
+                        "d": "7.0 s"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 36,
+                "gujarati": {
+                    "question_text": "એક છોકરી એક દડો ઉર્ધ્વદિશામાં $50~m/s$ વેગથી ફેંકે છે, તો આ દડો કેટલા સમય બાદ તેના હાથમાં પાછો આવશે ? $(g=10~m/s^{2}$ .)",
+                    "options": {
+                        "a": "5 s",
+                        "b": "10 s",
+                        "c": "15 s",
+                        "d": "20 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A girl throws a ball vertically upwards with a velocity of $50~m/s$. After how much time will this ball return to her hand? (Take $g=10~m/s^{2}$ .)",
+                    "options": {
+                        "a": "5 s",
+                        "b": "10 s",
+                        "c": "15 s",
+                        "d": "20 s"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 37,
+                "gujarati": {
+                    "question_text": "એક વ્યક્તિ 100 m ઊંચી ઈમારત પરથી $t=0$ સમયે એક પથ્થર ઉર્ધ્વદિશામાં ફેંકે છે. ત્યારબાદ 2 s થી ઓછા સમયે બીજો પથ્થર પ્રથમ પથ્થરના શરૂઆતના વેગથી અડધા વેગથી ઉર્ધ્વદિશામાં ફેંકે છે. $t=2$ સમયે બંને વચ્ચેનું અંતર 15 m માલૂમ પડે છે અને આ અંતર અચળ રહે છે, તો આ બંને પથ્થરના પ્રારંભિક વેગ શોધો. $(g=10~m/s^{2}$ લો.)",
+                    "options": {
+                        "a": "$20~m~s^{-1}$ $10~m~s^{-1}$",
+                        "b": "$10~m~s^{-1},$ $5~m~s^{1}$",
+                        "c": "$16~m~s^{-1}$ 8 $m~s^{1}$",
+                        "d": "$30~m~s^{-1}$ $15~m~s^{-1}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A person throws a stone vertically upwards from a 100 m high building at $t=0$. Then, less than 2 s later, another stone is thrown vertically upwards with half the initial velocity of the first stone. At $t=2$ s, the distance between them is found to be 15 m and this distance remains constant. Find the initial velocities of these two stones. (Take $g=10~m/s^{2}$.)",
+                    "options": {
+                        "a": "$20~m~s^{-1}$ $10~m~s^{-1}$",
+                        "b": "$10~m~s^{-1},$ $5~m~s^{1}$",
+                        "c": "$16~m~s^{-1}$ 8 $m~s^{1}$",
+                        "d": "$30~m~s^{-1}$ $15~m~s^{-1}$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 38,
+                "gujarati": {
+                    "question_text": "25 mm ઊંચી એક ઈમારત પરથી એક પદાર્થ $20~m/s$ ના વેગથી ઉર્ધ્વદિશામાં ફેંકવામાં આવે છે, તો આ પદાર્થ કેટલી ઊંચાઈ સુધી પહોંચશે ? $(g=10~m/s^{2}$ લો.)",
+                    "options": {
+                        "a": "10 m",
+                        "b": "15 m",
+                        "c": "20 m",
+                        "d": "25 m"
+                    }
+                },
+                "english": {
+                    "question_text": "An object is thrown vertically upwards with a velocity of $20~m/s$ from a 25 mm high building. To what height will this object reach? (Take $g=10~m/s^{2}$.)",
+                    "options": {
+                        "a": "10 m",
+                        "b": "15 m",
+                        "c": "20 m",
+                        "d": "25 m"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 39,
+                "gujarati": {
+                    "question_text": "3h m ની ઊંચાઈવાળા એક ટાવર પરથી એક પથ્થર મુક્તપતન કરે છે, તો દરેક h ઊંચાઈ જેટલું અંતર કાપવા માટે લાગતો સમયનો ગુણોત્તર શોધો.",
+                    "options": {
+                        "a": "$t_{1}:t_{2}:t_{3}=3:2:1$",
+                        "b": "$t_{1}:t_{2}:t_{3}=1:(\\sqrt{2}-1):(\\sqrt{3}-2)$",
+                        "c": "$t_{1}:t_{2}:t_{3}=\\sqrt{3}:\\sqrt{2}:1$",
+                        "d": "$t_{1}:t_{2}:t_{3}=1:(\\sqrt{2}-1):(\\sqrt{3}-\\sqrt{2})$"
+                    }
+                },
+                "english": {
+                    "question_text": "A stone falls freely from a tower of height 3h m. Find the ratio of the time taken to cover each h height distance.",
+                    "options": {
+                        "a": "$t_{1}:t_{2}:t_{3}=3:2:1$",
+                        "b": "$t_{1}:t_{2}:t_{3}=1:(\\sqrt{2}-1):(\\sqrt{3}-2)$",
+                        "c": "$t_{1}:t_{2}:t_{3}=\\sqrt{3}:\\sqrt{2}:1$",
+                        "d": "$t_{1}:t_{2}:t_{3}=1:(\\sqrt{2}-1):(\\sqrt{3}-\\sqrt{2})$"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 40,
+                "gujarati": {
+                    "question_text": "મુક્તપતન કરતો એક પથ્થર 5 મિનિટના ત્રણ ક્રમીક અંતરાલમાં $h_{1}$, $h_{2}$ અને $h_{3}$ અંતર કાપે છે, તો $h_{1}$, $h_{2}$ અને $h_{3}$ વચ્ચેનો સંબંધ શોધો.",
+                    "options": {
+                        "a": "$h_{1}=2h_{2}=3h_{3}$",
+                        "b": "$h_{1}=\\frac{h_{2}}{3}=\\frac{h_{3}}{5}$",
+                        "c": "$h_{2}=3h_{1}$ અને $h_{3}=3h_{2}$",
+                        "d": "$h_{1}=h_{2}=h_{3}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A freely falling stone covers distances $h_{1}$, $h_{2}$, and $h_{3}$ in three consecutive intervals of 5 minutes. Find the relation between $h_{1}$, $h_{2}$, and $h_{3}$.",
+                    "options": {
+                        "a": "$h_{1}=2h_{2}=3h_{3}$",
+                        "b": "$h_{1}=\\frac{h_{2}}{3}=\\frac{h_{3}}{5}$",
+                        "c": "$h_{2}=3h_{1}$ and $h_{3}=3h_{2}$",
+                        "d": "$h_{1}=h_{2}=h_{3}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 41,
+                "gujarati": {
+                    "question_text": "બે વ્યક્તિઓ A અને B પ્રતિક્રિયા સમય (reaction time) માપવા માટે પ્રયોગ કરે છે. A, માપપટ્ટીને Bના અંગૂઠા અને પ્રથમ આંગળી વચ્ચેથી પસાર થાય તે રીતે મુક્ત કરે છે. B, આ માપપટ્ટીને 210 cm અંતર કાપી રહે ત્યારે પકડી લે છે, તો Bનો પ્રતિક્રિયા સમય ગણો.",
+                    "options": {
+                        "a": "0.2 s",
+                        "b": "0.3 s",
+                        "c": "0.4 s",
+                        "d": "0.1 s"
+                    }
+                },
+                "english": {
+                    "question_text": "Two persons A and B perform an experiment to measure reaction time. A releases a ruler such that it passes between B's thumb and forefinger. B catches this ruler when it has covered a distance of 210 cm. Calculate B's reaction time.",
+                    "options": {
+                        "a": "0.2 s",
+                        "b": "0.3 s",
+                        "c": "0.4 s",
+                        "d": "0.1 s"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 42,
+                "gujarati": {
+                    "question_text": "X-અક્ષ પર ગતિ કરતા એક કણનો પ્રવેગ f અને સમય t, $f=f_{0}(1-\\frac{t}{T})$ સંબંધ ધરાવે છે; જ્યાં $f_{0}$ અને T અચળાંકો છે. કણનો $t=0$ સમયે વેગ શૂન્ય છે. $t=0$ થી $t=T$ થાય તે સમયગાળા દરમિયાન વેગ $v_{x}=.........$",
+                    "options": {
+                        "a": "$\\frac{1}{2}f_{0}T^{2}$",
+                        "b": "$f_{0}T^{2}$",
+                        "c": "$\\frac{1}{2}f_{0}T$",
+                        "d": "$f_{0}T$"
+                    }
+                },
+                "english": {
+                    "question_text": "For a particle moving along the X-axis, its acceleration f and time t are related by $f=f_{0}(1-\\frac{t}{T})$, where $f_{0}$ and T are constants. The velocity of the particle at $t=0$ is zero. The velocity $v_{x}=.........$ during the time interval from $t=0$ to $t=T$.",
+                    "options": {
+                        "a": "$\\frac{1}{2}f_{0}T^{2}$",
+                        "b": "$f_{0}T^{2}$",
+                        "c": "$\\frac{1}{2}f_{0}T$",
+                        "d": "$f_{0}T$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 43,
+                "gujarati": {
+                    "question_text": "પદાર્થ A અને B એક સુરેખમાર્ગ પર સમાન ઝડપ v થી ગતિ કરી રહ્યા છે, તો નીચેના પૈકી કયું વિધાન સાચું છે ?",
+                    "options": {
+                        "a": "જો તેઓ એક જ દિશામાં ગતિ કરતા હોય તો $|v_{AB}|=|v_{BA}|=0$",
+                        "b": "જો તેઓ વિરુદ્ધ દિશામાં ગતિ કરતા હોય તો $|v_{AB}|=|v_{BA}|=2v$",
+                        "c": "मेशां $v_{AB}=v_{BA}=0$",
+                        "d": "(a) અને (b) બંને"
+                    }
+                },
+                "english": {
+                    "question_text": "Objects A and B are moving on a straight path with the same speed v. Which of the following statements is true?",
+                    "options": {
+                        "a": "If they are moving in the same direction, then $|v_{AB}|=|v_{BA}|=0$",
+                        "b": "If they are moving in opposite directions, then $|v_{AB}|=|v_{BA}|=2v$",
+                        "c": "Always $v_{AB}=v_{BA}=0$",
+                        "d": "Both (a) and (b)"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 44,
+                "gujarati": {
+                    "question_text": "60 m લાંબી પેસેન્જર ટ્રેઇનની ઝડપ 60 km/h છે, જ્યારે 120 m લાંબી માલગાડીની ઝડપ $30~km/h$ છે. આ બે ટ્રેઈન (1) એક જ દિશામાં ગતિ કરતી હોય અને (2) વિરુદ્ધ દિશામાં ગતિ કરતી હોય ત્યારે એકબીજાને “ક્રોસ' કરવા માટે લાગતા સમયનો ગુણોત્તર શોધો.",
+                    "options": {
+                        "a": "$\\frac{2}{3}$",
+                        "b": "$\\frac{25}{11}$",
+                        "c": "$\\frac{11}{5}$",
+                        "d": "$\\frac{5}{2}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A 60 m long passenger train has a speed of 60 km/h, while a 120 m long goods train has a speed of $30~km/h$. Find the ratio of the time taken for these two trains to 'cross' each other when (1) moving in the same direction and (2) moving in opposite directions.",
+                    "options": {
+                        "a": "$\\frac{2}{3}$",
+                        "b": "$\\frac{25}{11}$",
+                        "c": "$\\frac{11}{5}$",
+                        "d": "$\\frac{5}{2}$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 45,
+                "gujarati": {
+                    "question_text": "એક વ્યક્તિ $10~m/s\\cdot l$ ઝડપથી ઉત્તર દિશામાં ગતિ કરે છે, જ્યારે એક કાર $20~m/s\\cdot$ ની ઝડપથી દક્ષિણ દિશામાં ગતિ કરે છે, તો કારનો વ્યક્તિને સાપેક્ષ વેગ ગણો.",
+                    "options": {
+                        "a": "$-30~m~s^{-1}$",
+                        "b": "+20 m $s^{-1}$",
+                        "c": "10 m s-¹",
+                        "d": "$-10~m~s^{-1}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A person moves north with a speed of $10~m/s$, while a car moves south with a speed of $20~m/s$. Calculate the velocity of the car relative to the person.",
+                    "options": {
+                        "a": "$-30~m~s^{-1}$",
+                        "b": "+20 m $s^{-1}$",
+                        "c": "10 m s-¹",
+                        "d": "$-10~m~s^{-1}$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 46,
+                "gujarati": {
+                    "question_text": "એક બસ $10~m/s$ ના વેગથી સુરેખ માર્ગ પર ગતિ કરી રહી છે. એક સ્કૂટરચાલક બસને 100 સેકન્ડમાં ઓવરટેક કરવા માગે છે. જો સ્કૂટર એ બસથી 1 km દૂર હોય, તો બસને ઓવરટેક કરવા માટે સ્કૂટરની જરૂરી ઝડપ શોધો.",
+                    "options": {
+                        "a": "$10~m/s$",
+                        "b": "$20~m/s$",
+                        "c": "$40~m/s$",
+                        "d": "$25~m/s$"
+                    }
+                },
+                "english": {
+                    "question_text": "A bus is moving on a straight road with a velocity of $10~m/s$. A scooter rider wants to overtake the bus in 100 seconds. If the scooter is 1 km away from the bus, find the required speed of the scooter to overtake the bus.",
+                    "options": {
+                        "a": "$10~m/s$",
+                        "b": "$20~m/s$",
+                        "c": "$40~m/s$",
+                        "d": "$25~m/s$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 47,
+                "gujarati": {
+                    "question_text": "એક બોલ $A^{\\prime}h^{\\prime}$ મીટર ઊંચા ટાવરના તળિયેથી ઉર્ધ્વદિશામાં 11 વેગથી ફેંકવામાં આવે છે. તેજ ક્ષણે બીજો બોલ B ટાવરની ટોચ પરથી મુક્ત કરવામાં આવે છે, તો t સમયે A નો B ને સાપેક્ષ વેગ ગણો.",
+                    "options": {
+                        "a": "u",
+                        "b": "$u-2gt$",
+                        "c": "$\\sqrt{u^{2}-2gh}$",
+                        "d": "$u-gt$"
+                    }
+                },
+                "english": {
+                    "question_text": "A ball A is thrown vertically upwards with velocity 'u' from the bottom of a tower of height 'h' meters. At the same instant, another ball B is released from the top of the tower. Calculate the velocity of A relative to B at time t.",
+                    "options": {
+                        "a": "u",
+                        "b": "$u-2gt$",
+                        "c": "$\\sqrt{u^{2}-2gh}$",
+                        "d": "$u-gt$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 48,
+                "gujarati": {
+                    "question_text": "એક જ દિશામાં ગતિ કરતી કાર A અને કાર B ના વેગ અનુક્રમે 60 km/h અને 45 $km/h$ છે, તો કાર A નો Bને સાપેક્ષ વેગ ગણો.",
+                    "options": {
+                        "a": "15",
+                        "b": "45",
+                        "c": "60",
+                        "d": "105"
+                    }
+                },
+                "english": {
+                    "question_text": "The velocities of car A and car B moving in the same direction are 60 km/h and 45 km/h respectively. Calculate the velocity of car A relative to car B.",
+                    "options": {
+                        "a": "15",
+                        "b": "45",
+                        "c": "60",
+                        "d": "105"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 49,
+                "gujarati": {
+                    "question_text": "એક દ્વિમાર્ગી (two lane road) રસ્તા પર કાર A, 36 km h- ની ઝડપે ગતિ કરે છે. એકબીજાની વિરુદ્ધ દિશામાં 54 km $h^{-1}$ જેટલી સમાન ઝડપથી દોડતી કાર B અને C, કાર A સુધી પહોંચવાનો પ્રયત્ન કરે છે. કોઈ એક ક્ષણે AB તથા AC વચ્ચેનું સમાન અંતર 1 km છે. આ ક્ષણે કાર B નો ડ્રાઇવર કાર C, કાર A ને ઓવરટેક કરે તે પહેલાં ઓવરટેક કરવાનું વિચારે છે, તો અકસ્માત-નિવારણ માટે કાર B નો લઘુતમ પ્રવેગ કેટલો હોવો જોઈએ ?",
+                    "options": {
+                        "a": "1",
+                        "b": "1.5",
+                        "c": "2",
+                        "d": "3"
+                    }
+                },
+                "english": {
+                    "question_text": "On a two-lane road, car A is moving at a speed of 36 km/h. Cars B and C are moving in opposite directions at the same speed of 54 km/h, trying to reach car A. At some instant, the distance between AB and AC is equal to 1 km. At this instant, the driver of car B thinks of overtaking car C before car C overtakes car A. What should be the minimum acceleration of car B to avoid an accident?",
+                    "options": {
+                        "a": "1",
+                        "b": "1.5",
+                        "c": "2",
+                        "d": "3"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 50,
+                "gujarati": {
+                    "question_text": "કોઈ એક રાજમાર્ગ પર 30 km h-1 ની ઝડપે દોડતી પોલીસવાન-માંથી તેની જ દિશામાં $192~km~h^{-1}\\cdot ll$ ઝડપે દોડી રહેલી ચોરની કાર પર ગોળી છોડવામાં આવે છે. જો બંદૂકની નળીમાંથી નીકળતી ગોળીની ઝડપ $150~km~h^{-1}$ હોય, તો ગોળી ચોરની કારને કઈ ઝડપે અથડાશે ? (નોંધ : ગોળીની ઝડપ નક્કી કરો કે જે ચોરની કારને નુકસાન પહોંચાડી શકે.)",
+                    "options": {
+                        "a": "95",
+                        "b": "105",
+                        "c": "115",
+                        "d": "125"
+                    }
+                },
+                "english": {
+                    "question_text": "On a highway, a police van moving at a speed of 30 km/h fires a bullet at a thief's car moving in the same direction at a speed of $192~km~h^{-1}$. If the speed of the bullet coming out of the muzzle of the gun is $150~km~h^{-1}$, at what speed will the bullet hit the thief's car? (Note: Determine the speed of the bullet that can damage the thief's car.)",
+                    "options": {
+                        "a": "95",
+                        "b": "105",
+                        "c": "115",
+                        "d": "125"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 51,
+                "gujarati": {
+                    "question_text": "બે શહેર A અને B નિયમિત બસસેવા દ્વારા એકબીજાથી જોડાયેલાં છે તથા પ્રત્યેક T મિનિટ પછી બંને બાજુ બસો દોડે છે. કોઈ એક વ્યક્તિ 20 km hની ઝડપે સાઇકલ દ્વારા A થી B તરફ જઈ રહ્યો છે, ત્યારે તે નોંધે છે કે પ્રત્યેક 18 મિનિટ પછી એક બસ તેની ગતિની દિશામાં તથા પ્રત્યેક 6 મિનિટ પછી તેની વિરુદ્ધ દિશામાં પસાર થાય છે. બસસેવા સમય T કેટલો હશે અને રસ્તા પર દોડતી બસની ઝડપ (અચળ ધારો) કેટલી હશે ?",
+                    "options": {
+                        "a": "4.5 मिनिट",
+                        "b": "9 મિનિટ",
+                        "c": "12 મિનિટ",
+                        "d": "24 મિનિટ"
+                    }
+                },
+                "english": {
+                    "question_text": "Two cities A and B are connected by a regular bus service, and buses run in both directions every T minutes. A person is cycling from A to B at a speed of 20 km/h, and observes that a bus passes him every 18 minutes in his direction of motion and every 6 minutes in the opposite direction. What will be the bus service time T and the speed of the bus (assume constant) on the road?",
+                    "options": {
+                        "a": "4.5 minutes",
+                        "b": "9 minutes",
+                        "c": "12 minutes",
+                        "d": "24 minutes"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 52,
+                "gujarati": {
+                    "question_text": "150 m લાંબી એક ટ્રેન 10 m/s ના વેગથી ઉત્તર દિશા તરફ જઈ રહી છે. એક પોપટ $5~m/s$ ના વેગથી ટ્રેકને સમાંતર દક્ષિણ દિશા તરફ જઈ રહ્યો છે, તો પોપટને ટ્રેનને ક્રોસ કરતાં કેટલો સમય લાગશે ?",
+                    "options": {
+                        "a": "12 s",
+                        "b": "8 s",
+                        "c": "15 s",
+                        "d": "10 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A 150 m long train is moving north with a velocity of 10 m/s. A parrot is flying south parallel to the track with a velocity of $5~m/s$. How much time will the parrot take to cross the train?",
+                    "options": {
+                        "a": "12 s",
+                        "b": "8 s",
+                        "c": "15 s",
+                        "d": "10 s"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 53,
+                "gujarati": {
+                    "question_text": "120 m લાંબી એક ટ્રેન એક દિશામાં 20 m/s ના વેગથી ગતિ કરી રહી છે. ટ્રેન B વિરુદ્ધ દિશામાં $30~m/s$ ના વેગથી ગતિ કરે છે. જો ટ્રેન B ની લંબાઈ 130 m હોય, તો આ બંને ટ્રેન એકબીજાને કેટલા સમયમાં ક્રોસ કરશે ?",
+                    "options": {
+                        "a": "6 s",
+                        "b": "36 s",
+                        "c": "38 s",
+                        "d": "5 s"
+                    }
+                },
+                "english": {
+                    "question_text": "A 120 m long train A is moving in one direction with a velocity of 20 m/s. Train B is moving in the opposite direction with a velocity of $30~m/s$. If the length of train B is 130 m, in what time will these two trains cross each other?",
+                    "options": {
+                        "a": "6 s",
+                        "b": "36 s",
+                        "c": "38 s",
+                        "d": "5 s"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 54,
+                "gujarati": {
+                    "question_text": "એક જેટ પ્લેન 500 km h- ની ઝડપે ઊડી રહ્યું છે અને તે જેટ પ્લેનની સાપેક્ષે 1500 km h-1 ની ઝડપે દહન ઉત્પાદનો (વાયુ) ને બહાર કાઢી રહ્યું છે. જમીન પર ઊભેલા કોઈ અવલોકનકારની સાપેક્ષે દહન-ઉત્પાદનોની ઝડપ કેટલી હશે ?",
+                    "options": {
+                        "a": "500",
+                        "b": "1000",
+                        "c": "1500",
+                        "d": "2000"
+                    }
+                },
+                "english": {
+                    "question_text": "A jet plane is flying at a speed of 500 km/h and is ejecting combustion products (gases) at a speed of 1500 km/h relative to the jet plane. What will be the speed of the combustion products relative to an observer standing on the ground?",
+                    "options": {
+                        "a": "500",
+                        "b": "1000",
+                        "c": "1500",
+                        "d": "2000"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 55,
+                "gujarati": {
+                    "question_text": "કોલમ I અને કોલમ II ના યોગ્ય જોડકાં બનાવો. કોલમ I (ભૌતિક રાશિ) (A) તત્કાલીન વેગ (B) તત્કાલીન પ્રવેગ કોલમ II (સૂત્ર) (1) $lim_{\\Delta t\\rightarrow0}\\frac{\\Delta v}{\\Delta t}$ (2) $\\frac{\\Delta v}{\\Delta t}$ (3) $lim_{\\Delta t\\rightarrow0}\\frac{\\Delta x}{\\Delta t}$ (C) સરેરાશ પ્રવેગ",
+                    "options": {
+                        "a": "(A) (1), (B) (2), (C) - (3)",
+                        "b": "(A) (3), (B) (2), (C) - (1)",
+                        "c": "(A) (3), (B) (1), (C) - (2)",
+                        "d": "(A) (1), (B) (3), (C)-(2)"
+                    }
+                },
+                "english": {
+                    "question_text": "Match the appropriate pairs from Column I and Column II. Column I (Physical Quantity) (A) Instantaneous Velocity (B) Instantaneous Acceleration Column II (Formula) (1) $lim_{\\Delta t\\rightarrow0}\\frac{\\Delta v}{\\Delta t}$ (2) $\\frac{\\Delta v}{\\Delta t}$ (3) $lim_{\\Delta t\\rightarrow0}\\frac{\\Delta x}{\\Delta t}$ (C) Average Acceleration",
+                    "options": {
+                        "a": "(A) (1), (B) (2), (C) - (3)",
+                        "b": "(A) (3), (B) (2), (C) - (1)",
+                        "c": "(A) (3), (B) (1), (C) - (2)",
+                        "d": "(A) (1), (B) (3), (C)-(2)"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 56,
+                "gujarati": {
+                    "question_text": "આકૃતિમાં સુરેખગતિ માટે v→ t આલેખ આપેલ છે. આકૃતિના સંદર્ભમાં કોલમ Iમાં આપેલ અંતર/સ્થાનાંતર અને કોલમ II માં આપેલ મૂલ્યના યોગ્ય જોડકાં જોડો કોલમ I (A) પદાર્થે $t=0$ થી $t=2$ s સુધીમાં કાપેલ અંતર (B) પદાર્થનો $t=0$ થી $t=2$ s સમયગાળામાં પ્રવેગ (C) પદાર્થે $t=0$ થી $t=4$ s સમયગાળામાં સ્થાનાંતર v (ms-¹) કોલમ II (1)8 m 10 $-4~m~s^{-1}$ 4 2t(s) (2)-2 m s-2 (3) 4 m (D) પદાર્થે $t=0$ થી $t=5$ s સમયગાળામાં કાપેલ અંતર (4)0",
+                    "options": {
+                        "a": "(A)-(3), (B) (2), (C)-(1), (D)-(4)",
+                        "b": "(A)(1), (B) (2), (C) (3), (D) (4)",
+                        "c": "(A) (3), (B) (2), (C) (4), (D)(1)",
+                        "d": "(A)-(4), (B) (2), (C) (1), (D) (3)"
+                    }
+                },
+                "english": {
+                    "question_text": "The v-t graph for linear motion is given in the figure. In reference to the figure, match the appropriate pairs of distance/displacement given in Column I and values given in Column II. Column I (A) Distance covered by the object from $t=0$ to $t=2$ s (B) Acceleration of the object in the time interval $t=0$ to $t=2$ s (C) Displacement of the object in the time interval $t=0$ to $t=4$ s v (ms-¹) Column II (1)8 m 10 $-4~m~s^{-1}$ 4 2t(s) (2)-2 m s-2 (3) 4 m (D) Distance covered by the object in the time interval $t=0$ to $t=5$ s (4)0",
+                    "options": {
+                        "a": "(A)-(3), (B) (2), (C)-(1), (D)-(4)",
+                        "b": "(A)(1), (B) (2), (C) (3), (D) (4)",
+                        "c": "(A) (3), (B) (2), (C) (4), (D)(1)",
+                        "d": "(A)-(4), (B) (2), (C) (1), (D) (3)"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 57,
+                "gujarati": {
+                    "question_text": "વિધાન : વાસ્તવિક જિંદગીમાં ઘણા બધા પ્રસંગોએ પદાર્થને કણ તરીકે સ્વીકારવામાં આવે છે. કારણ : આપેલ પ્રશ્નમાં આવતા અંતરોના સંદર્ભમાં જો પદાર્થના પરિમાણ અવગણી શકાય તેવા હોય તો તેને કણ તરીકે સ્વીકારી શકાય છે.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: In many real-life situations, an object is considered as a particle. Reason: If the dimensions of the object are negligible in the context of the distances involved in the given problem, then it can be considered as a particle.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 58,
+                "gujarati": {
+                    "question_text": "વિધાન : નિયમિત ગતિમાં પદાર્થનો તત્કાલીન વેગ અને સરેરાશ વેગ સમાન હોય છે. કારણ : નિયમિત ગતિમાં પદાર્થનો વેગ સતત વધતો હોય છે.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: In uniform motion, the instantaneous velocity and average velocity of an object are the same. Reason: In uniform motion, the velocity of an object continuously increases.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 59,
+                "gujarati": {
+                    "question_text": "વિધાન : વાસ્તવિક સંજોગોમાં સ્થાનાંતર વિરુદ્ધ સમય, વેગ વિરુદ્ધ સમય અને પ્રવેગ વિરુદ્ધ સમયના આલેખ smooth હોય છે. કારણ : સામાન્ય સંજોગોમાં વેગ અને પ્રવેગ અચાનક બદલાતા નથી.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: In real-world scenarios, displacement versus time, velocity versus time, and acceleration versus time graphs are smooth. Reason: In normal circumstances, velocity and acceleration do not change abruptly.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 60,
+                "gujarati": {
+                    "question_text": "વિધાન : પદાર્થના વેગ અને પ્રવેગમાં ગમે ત્યારે ગમે તેવો ફેરફાર થઈ શકે. કારણ : વેગ અને પ્રવેગમાં થતા ફેરફાર સતત અને અસતત હોઈ શકે.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: The velocity and acceleration of an object can change at any time in any way. Reason: Changes in velocity and acceleration can be continuous and discontinuous.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 61,
+                "gujarati": {
+                    "question_text": "વિધાન : જો બે પદાર્થો એક જ દિશામાં ગતિ કરતા હોય તો પહેલા પદાર્થનો બીજો પદાર્થને સાપેક્ષ વેગ, પહેલા પદાર્થના વેગમાંથી બીજા પદાર્થનો વેગ બાદ કરતા મળે. કારણ : જો બે પદાર્થો વિરુદ્ધ દિશામાં ગતિ કરતા હોય તો બીજા પદાર્થનો પહેલા પદાર્થને સાપેક્ષ વેગ, બીજા પદાર્થના વેગમાંથી પહેલા પદાર્થનો વેગ બાદ કરતા મળે.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: If two objects are moving in the same direction, the velocity of the first object relative to the second object is obtained by subtracting the velocity of the second object from the velocity of the first object. Reason: If two objects are moving in opposite directions, the velocity of the second object relative to the first object is obtained by subtracting the velocity of the first object from the velocity of the second object.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 62,
+                "gujarati": {
+                    "question_text": "વિધાન : નિયમિત ગતિ દરમિયાન પદાર્થ પ્રવેગિત ન થઈ શકે. કારણ : જ્યારે પદાર્થની ગતિની દિશા બદલાય ત્યારે પદાર્થમાં પ્રવેગ હોઈ શકે.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: An object cannot be accelerated during uniform motion. Reason: When the direction of motion of an object changes, the object can have acceleration.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 63,
+                "gujarati": {
+                    "question_text": "વિધાન : જો પદાર્થનો શરૂઆતનો વેગ બે ગણો કરવામાં આવે તો તેનું સ્ટોપિંગ અંતર ચાર ગણું થાય. કારણ : સ્ટોપિંગ અંતર પદાર્થના શરૂઆતના વેગના વર્ગના સમપ્રમાણમાં હોય છે.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: If the initial velocity of an object is doubled, its stopping distance becomes four times. Reason: Stopping distance is proportional to the square of the initial velocity of the object.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 64,
+                "gujarati": {
+                    "question_text": "વિધાન : એક મકાનની છત ઉપરથી બે ભિન્ન દળના દડા સમાન વેગથી ઉર્ધ્વદિશામાં ફેંકતા તેઓ સમાન ઊંચાઈ પ્રાપ્ત કરશે. કારણ : ઉર્ધ્વદિશામાં પ્રક્ષેપિત પદાર્થ દ્વારા પ્રાપ્ત થતી મહત્તમ ઊંચાઈ તેના દળ પર આધારિત નથી.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: Two balls of different masses thrown vertically upwards with the same velocity from the roof of a building will reach the same height. Reason: The maximum height attained by an object projected vertically upwards does not depend on its mass.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 65,
+                "gujarati": {
+                    "question_text": "વિધાન : પદાર્થમાં ઉત્પન્ન થતો પ્રવેગ તેના વેગના મૂલ્યમાં થતા ફેરફાર, વેગની દિશામાં થતા ફેરફાર અથવા બંનેને કારણે હોઈ શકે. કારણ : પદાર્થમાં પ્રવેગ માત્ર વેગના મૂલ્યમાં ફેરફાર કરીને મેળવી શકાય.",
+                    "options": {
+                        "a": "વિધાન અને કારણ બંને સાચાં છે અને કારણ વિધાનની સાચી સમજૂતી આપે છે.",
+                        "b": "વિધાન અને કારણ બંને સાચાં, પણ કારણ વિધાનની સાચી સમજૂતી આપતું નથી.",
+                        "c": "વિધાન સાચું પણ કારણ ખોટું છે.",
+                        "d": "વિધાન ખોટું પણ કારણ સાચું છે."
+                    }
+                },
+                "english": {
+                    "question_text": "Assertion: The acceleration produced in an object can be due to a change in the magnitude of its velocity, a change in the direction of its velocity, or both. Reason: Acceleration in an object can be obtained only by changing the magnitude of its velocity.",
+                    "options": {
+                        "a": "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
+                        "b": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion.",
+                        "c": "Assertion is true but the reason is false.",
+                        "d": "Assertion is false but the reason is true."
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 66,
+                "gujarati": {
+                    "question_text": "એક બિલ્ડીંગની ટોચ પરથી છોડી દીધેલો દડો, ગ્રાઉન્ડ ફ્લોર પરની 1.5 m ઊંચાઈવાળી બારીને 0.1 s માં ક્રોસ કરે છે, તો આ બારીની ટોચ પર દડાનો વેગ થાય. $(g=10$ m s-2 .)",
+                    "options": {
+                        "a": "20 m $S^{-1}$",
+                        "b": "15.5",
+                        "c": "14.5",
+                        "d": "4.5"
+                    }
+                },
+                "english": {
+                    "question_text": "A ball dropped from the top of a building crosses a 1.5 m high window on the ground floor in 0.1 s. What is the velocity of the ball at the top of this window? (Take $g=10$ m s-2 .)",
+                    "options": {
+                        "a": "20 m $S^{-1}$",
+                        "b": "15.5",
+                        "c": "14.5",
+                        "d": "4.5"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 67,
+                "gujarati": {
+                    "question_text": "$t=0$ સમયે સ્થિર સ્થિતિમાંથી શરૂ કરી, એક નાનો ટૂકડો એક ઘર્ષણરહિત ઢોળાવ પરથી સરકે છે. ધારો કે $t=n-1$ થી $t=$ 11 અંતરાલ દરમ્યાન ટૂકડાએ કાપેલું અંતર S, છે, તો ગુણોત્તર _S\"_ હશે. Sn+1",
+                    "options": {
+                        "a": "$\\frac{2n-1}{2n}$",
+                        "b": "$\\frac{2n-1}{2n+1}$",
+                        "c": "$\\frac{2n+1}{2n-1}$",
+                        "d": "$\\frac{2n}{2n-1}$"
+                    }
+                },
+                "english": {
+                    "question_text": "Starting from rest at $t=0$, a small block slides down a frictionless incline. Let S be the distance covered by the block during the interval from $t=n-1$ to $t=n$. Then the ratio $\\frac{S_{n}}{S_{n+1}}$ will be.",
+                    "options": {
+                        "a": "$\\frac{2n-1}{2n}$",
+                        "b": "$\\frac{2n-1}{2n+1}$",
+                        "c": "$\\frac{2n+1}{2n-1}$",
+                        "d": "$\\frac{2n}{2n-1}$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 68,
+                "gujarati": {
+                    "question_text": "0.15 kg દળ ધરાવતા એક બૉલને 10 m ઊંચાઈએથી છોડવામાં આવે છે, તો તે ભોંયતળિયાને અથડાઈને સમાન ઊંચાઈ સુધી રિબાઉન્ડ થાય છે. બૉલને અપાતા આ વેગનું મૂલ્ય ની નજીક હશે. $(g=10~m/s^{2}$ લો.)",
+                    "options": {
+                        "a": "0",
+                        "b": "$4.2~kg~m/s$",
+                        "c": "$2.1~kg~m/s$",
+                        "d": "$1.4~kg~m/s$"
+                    }
+                },
+                "english": {
+                    "question_text": "A ball of mass 0.15 kg is dropped from a height of 10 m and rebounds to the same height after hitting the ground. The magnitude of the impulse given to the ball will be close to. (Take $g=10~m/s^{2}$.)",
+                    "options": {
+                        "a": "0",
+                        "b": "$4.2~kg~m/s$",
+                        "c": "$2.1~kg~m/s$",
+                        "d": "$1.4~kg~m/s$"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 69,
+                "gujarati": {
+                    "question_text": "એક કાર વિરામ સ્થિતિમાંથી શરૂ કરી $5{m/s}^{2}$ થી પ્રવેગિત થાય છે. કારમાં બેઠેલા એક વ્યક્તિ $t=4$ s સમયે એક બોલને બારીમાંથી પડતો મૂકે છે. બોલનો $t=6$ s સમયે વેગ અને પ્રવેગ કેટલો હશે ? $(g=10~m/s^{2}$ લો.)",
+                    "options": {
+                        "a": "$20~m/s$, $5{m/s}^{2}$",
+                        "b": "$20~m/s,$ 0",
+                        "c": "$20~m/s$ 0",
+                        "d": "$20\\sqrt{2}m/s,$ $10~m/s^{2}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A car starts from rest and accelerates at $5~m/s^{2}$. A person sitting in the car drops a ball from the window at $t=4$ s. What will be the velocity and acceleration of the ball at $t=6$ s? (Take $g=10~m/s^{2}$.)",
+                    "options": {
+                        "a": "$20~m/s$, $5{m/s}^{2}$",
+                        "b": "$20~m/s,$ 0",
+                        "c": "$20~m/s$ 0",
+                        "d": "$20\\sqrt{2}m/s,$ $10~m/s^{2}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 70,
+                "gujarati": {
+                    "question_text": "મુક્ત પતન કરતાં એક પદાર્થના પ્રથમ, દ્વિતીય, તૃતીય અને ચોથી સેકન્ડમાં કપાયેલ અંતરોનો ગુણોત્તર હોય છે.",
+                    "options": {
+                        "a": "$1:4:9:16$",
+                        "b": "$1:3:5:7$",
+                        "c": "$1:1:1:1$",
+                        "d": "$1:2:3:4$"
+                    }
+                },
+                "english": {
+                    "question_text": "The ratio of distances covered by a freely falling object in the first, second, third, and fourth seconds is.",
+                    "options": {
+                        "a": "$1:4:9:16$",
+                        "b": "$1:3:5:7$",
+                        "c": "$1:1:1:1$",
+                        "d": "$1:2:3:4$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 71,
+                "gujarati": {
+                    "question_text": "એક વાહન x નું અડધું અંતર v ઝડપથી અને બાકીનું અંતર 2v ઝડપથી કાપે છે. તેની સરેરાશ ઝડપ છે.",
+                    "options": {
+                        "a": "$\\frac{3v}{4}$",
+                        "b": "$\\frac{v}{3}$",
+                        "c": "$\\frac{2v}{3}$",
+                        "d": "$\\frac{4v}{3}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A vehicle covers half of distance x with speed v and the remaining distance with speed 2v. Its average speed is.",
+                    "options": {
+                        "a": "$\\frac{3v}{4}$",
+                        "b": "$\\frac{v}{3}$",
+                        "c": "$\\frac{2v}{3}$",
+                        "d": "$\\frac{4v}{3}$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 72,
+                "gujarati": {
+                    "question_text": "બંદૂકમાંથી લંબચોરસ લાકડાના બ્લોક પર '11' વેગથી એક ગોળી છોડવામાં આવે છે. જ્યારે ગોળી બ્લોકમાં સમક્ષિતિજ રીતે 24 cm પ્રવેશે ત્યારે તેનો વેગ $\\frac{u}{3}$ થાય છે. ત્યારબાદ તે હજી તે જ દિશામાં બ્લોકને ભેદીને બ્લોકના બરાબર બીજે છેડે સ્થિર થાય છે. તો બ્લોકની કુલ લંબાઈ છે.",
+                    "options": {
+                        "a": "30 cm",
+                        "b": "27 cm",
+                        "c": "24 cm",
+                        "d": "28 cm"
+                    }
+                },
+                "english": {
+                    "question_text": "A bullet is fired from a gun with velocity 'u' into a rectangular wooden block. When the bullet penetrates 24 cm horizontally into the block, its velocity becomes $\\frac{u}{3}$. After that, it penetrates the block further in the same direction and comes to rest exactly at the other end of the block. What is the total length of the block?",
+                    "options": {
+                        "a": "30 cm",
+                        "b": "27 cm",
+                        "c": "24 cm",
+                        "d": "28 cm"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 73,
+                "gujarati": {
+                    "question_text": "એક નદી પર એક સમક્ષિતિજ પુલ બાંધવામાં આવ્યો છે. પુલ પર ઊભેલ વિદ્યાર્થી એક નાનો દડો (બૉલ) $4~m~s^{-1}$ વેગથી શિરોલંબ ઉર્ધ્વ દિશામાં ફેંકે છે. દડો 4 s બાદ પાણીની સપાટી પર પછડાય છે. પાણીની સપાટીથી પુલની ઊંચાઈ . $(g=10~m~s^{-2}/$ .)",
+                    "options": {
+                        "a": "68 m",
+                        "b": "56 m",
+                        "c": "60 m",
+                        "d": "64 m"
+                    }
+                },
+                "english": {
+                    "question_text": "A horizontal bridge is built over a river. A student standing on the bridge throws a small ball vertically upwards with a velocity of $4~m~s^{-1}$. The ball hits the water surface after 4 s. The height of the bridge from the water surface is. (Take $g=10~m~s^{-2}$).",
+                    "options": {
+                        "a": "68 m",
+                        "b": "56 m",
+                        "c": "60 m",
+                        "d": "64 m"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 74,
+                "gujarati": {
+                    "question_text": "F = af + Bt વડે વ્યાખ્યાયિત બળ એક કણ પર t સમયે પ્રવર્તે છે. જો a અને B અચળાંકો હોય, તો અવયવ (પદ) પરિમાણરહિત હશે.",
+                    "options": {
+                        "a": "$\\frac{\\beta~t}{\\alpha}$",
+                        "b": "$\\frac{\\alpha~t}{\\beta}$",
+                        "c": "aẞt",
+                        "d": "$\\frac{\\alpha\\overline{\\beta}}{t}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A force defined by F = af + Bt acts on a particle at time t. If a and B are constants, then the factor (term) will be dimensionless.",
+                    "options": {
+                        "a": "$\\frac{\\beta~t}{\\alpha}$",
+                        "b": "$\\frac{\\alpha~t}{\\beta}$",
+                        "c": "aẞt",
+                        "d": "$\\frac{\\alpha\\overline{\\beta}}{t}$"
+                    }
+                },
+                "answer": "A"
+            },
+            {
+                "question_number": 75,
+                "gujarati": {
+                    "question_text": "એક લિફ્ટ આઠમા માળેથી નીચે આવી રહી છે અને એ ચોથા માળે પહોંચવાની તૈયારીમાં છે. ભોંયતળિયા (Ground floor) ને ઊગમબિંદુ તરીકે લેતાં અને બધી રાશિઓ માટે ઊર્ધ્વદિશાને ધન દિશા ગણતાં નીચેના પૈકી કયો વિકલ્પ સાચો છે ?",
+                    "options": {
+                        "a": "$x<0$ $v<0$ $a>0$",
+                        "b": "$x>0$ $v<0.$ $a<0$",
+                        "c": "$x>0$ $v<0,$ $a>0$",
+                        "d": "$x>0$, $v>0$ $a<0$"
+                    }
+                },
+                "english": {
+                    "question_text": "An elevator is coming down from the eighth floor and is about to reach the fourth floor. Taking the ground floor as the origin and considering the upward direction as positive for all quantities, which of the following options is correct?",
+                    "options": {
+                        "a": "$x<0$ $v<0$ $a>0$",
+                        "b": "$x>0$ $v<0.$ $a<0$",
+                        "c": "$x>0$ $v<0,$ $a>0$",
+                        "d": "$x>0$, $v>0$ $a<0$"
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 76,
+                "gujarati": {
+                    "question_text": "એક પરિમાણિક ગતિમાં, તત્કાલિન ઝડપ v એ શરત $0\\le v<v_{0}\\dot{d}$ સંતોષે છે.",
+                    "options": {
+                        "a": "T સમયમાં સ્થાનાંતરનું ઋણ સિવાયનું જ મૂલ્ય લેવું.",
+                        "b": "T સમયમાં સ્થાનાંતર x એ -VoT < x < v6T ને સંતોષે છે.",
+                        "c": "પ્રવેગને હંમેશાં ઋણ સિવાયનું મૂલ્ય હશે.",
+                        "d": "ગતિમાં કોઈ પરિવર્તન આવતું નથી."
+                    }
+                },
+                "english": {
+                    "question_text": "In one-dimensional motion, the instantaneous speed v satisfies the condition $0\\le v<v_{0}$.",
+                    "options": {
+                        "a": "The displacement in time T should only take non-negative values.",
+                        "b": "The displacement x in time T satisfies -VoT < x < v6T.",
+                        "c": "The acceleration will always have a non-negative value.",
+                        "d": "There is no change in motion."
+                    }
+                },
+                "answer": "C"
+            },
+            {
+                "question_number": 77,
+                "gujarati": {
+                    "question_text": "એક વાહન L અંતરમાંથી અડધું અંતર $v_{1}$ ઝડપથી અને બાકીનું અંતર $v_{2}$ ઝડપથી કાપે છે, તો તેની સરેરાશ ઝડપ .",
+                    "options": {
+                        "a": "$\\frac{v_{1}+v_{2}}{2}$",
+                        "b": "$\\frac{2v_{1}+v_{2}}{v_{1}+v_{2}}$",
+                        "c": "$\\frac{2~v_{1}v_{2}}{v_{1}+v_{2}}$",
+                        "d": "$\\frac{L(v_{1}+v_{2})}{v_{1}v_{2}}$"
+                    }
+                },
+                "english": {
+                    "question_text": "A vehicle covers half of distance L with speed $v_{1}$ and the remaining distance with speed $v_{2}$. Its average speed is.",
+                    "options": {
+                        "a": "$\\frac{v_{1}+v_{2}}{2}$",
+                        "b": "$\\frac{2v_{1}+v_{2}}{v_{1}+v_{2}}$",
+                        "c": "$\\frac{2~v_{1}v_{2}}{v_{1}+v_{2}}$",
+                        "d": "$\\frac{L(v_{1}+v_{2})}{v_{1}v_{2}}$"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 78,
+                "gujarati": {
+                    "question_text": "કોઈ કણનું સ્થાનાંતર $x=(t-2)^{2}$ સમીકરણ વડે આપેલ છે; જ્યાં x મીટરમાં અને t સેકન્ડમાં છે, તો પ્રથમ 4 s માં કપાયેલ અંતર .",
+                    "options": {
+                        "a": "4 m",
+                        "b": "8 m",
+                        "c": "12 m",
+                        "d": "16 m"
+                    }
+                },
+                "english": {
+                    "question_text": "The displacement of a particle is given by the equation $x=(t-2)^{2}$, where x is in meters and t is in seconds. Then the distance covered in the first 4 s is.",
+                    "options": {
+                        "a": "4 m",
+                        "b": "8 m",
+                        "c": "12 m",
+                        "d": "16 m"
+                    }
+                },
+                "answer": "B"
+            },
+            {
+                "question_number": 79,
+                "gujarati": {
+                    "question_text": "કોઈ મેટ્રો સ્ટેશન પર એક છોકરી સ્થિર એસ્કેલેટર પર ચાલીને 1, સમયમાં ઉપર ચઢે છે. જો તે એસ્કેલેટર ઉપર સ્થિર ઊભી રહે, તો એસ્કેલેટર તેને $t_{2}$ સમયમાં ઉપર લઈ જાય છે. જો તે ગતિશીલ એસ્કેલેટર પર પોતાની પૂર્વ ઝડપથી ચાલે છે, તો તેને ઉપર પહોંચવા માટે લાગતો સમય કેટલો હશે ?",
+                    "options": {
+                        "a": "$\\frac{(t_{1}+t_{2})}{2}$",
+                        "b": "$\\frac{t_{1}t_{2}}{(t_{2}-t_{1})}$",
+                        "c": "$\\frac{t_{1}t_{2}}{(t_{1}+t_{2})}$",
+                        "d": "$t_{1}-t_{2}$"
+                    }
+                },
+                "english": {
+                    "question_text": "At a metro station, a girl walks up a stationary escalator in time $t_{1}$. If she stands still on the escalator, the escalator takes her up in time $t_{2}$. If she walks on the moving escalator at her previous speed, what will be the time taken for her to reach the top?",
+                    "options": {
+                        "a": "$\\frac{(t_{1}+t_{2})}{2}$",
+                        "b": "$\\frac{t_{1}t_{2}}{(t_{2}-t_{1})}$",
+                        "c": "$\\frac{t_{1}t_{2}}{(t_{1}+t_{2})}$",
+                        "d": "$t_{1}-t_{2}$"
+                    }
+                },
+                "answer": "D"
+            },
+            {
+                "question_number": 80,
+                "gujarati": {
+                    "question_text": "એક પારિમાણિક ગતિને, x = t - sin t વડે દર્શાવવામાં આવેલ છે, તો…",
+                    "options": {
+                        "a": "દરેક $t>0$ માટે $x(t)>0$",
+                        "b": "દરેક $t>0$ માટે $v(t)>0$",
+                        "c": "દરેક $t>0$ માટે $a(t)>0$",
+                        "d": "v(t)નું મૂલ્ય 0 અને 2 ની વચ્ચે હશે."
+                    }
+                },
+                "english": {
+                    "question_text": "One-dimensional motion is represented by x = t - sin t. Then…",
+                    "options": {
+                        "a": "for every $t>0$, $x(t)>0$",
+                        "b": "for every $t>0$, $v(t)>0$",
+                        "c": "for every $t>0$, $a(t)>0$",
+                        "d": "the value of v(t) will be between 0 and 2."
+                    }
+                },
+                "answer": "D"
+            }
+        ];
+
+        // DOM Elements
+        const contentEl = document.getElementById('quiz-content');
+        const cosmicBgEl = document.getElementById('cosmic-bg');
+
+        // App State
+        let currentState = 'start'; // 'start', 'quiz', 'result'
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let language = 'english'; // 'english' or 'gujarati'
+
+        // Function to create cosmic background elements (stars and planets)
+        function createCosmicBackground() {
+            // Create stars
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = `${Math.random() * 3}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                star.style.setProperty('--duration', `${Math.random() * 5 + 2}s`);
+                star.style.setProperty('--delay', `${Math.random() * 5}s`);
+                cosmicBgEl.appendChild(star);
+            }
+
+            // Create planets
+            for (let i = 0; i < 4; i++) {
+                const planet = document.createElement('div');
+                planet.classList.add('planet');
+                planet.style.width = `${Math.random() * 200 + 100}px`;
+                planet.style.height = planet.style.width;
+                planet.style.left = `${Math.random() * 100}%`;
+                planet.style.top = `${Math.random() * 100}%`;
+                
+                // Random planet colors
+                const colors = [
+                    'radial-gradient(circle, #7e22ce, #3b82f6)',
+                    'radial-gradient(circle, #ec4899, #f97316)',
+                    'radial-gradient(circle, #10b981, #3b82f6)',
+                    'radial-gradient(circle, #f59e0b, #ef4444)'
+                ];
+                planet.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                cosmicBgEl.appendChild(planet);
+            }
+        }
+
+        // Function to toggle language between English and Gujarati
+        function toggleLanguage() {
+            language = language === 'english' ? 'gujarati' : 'english';
+            renderScreen(); // Re-render the current screen with the new language
+        }
+
+        // Main function to render the appropriate screen based on the current state
+        function renderScreen() {
+            contentEl.innerHTML = ''; // Clear previous content
+            
+            if (currentState === 'start') {
+                renderStartScreen();
+            } else if (currentState === 'quiz') {
+                renderQuizScreen();
+            } else if (currentState === 'result') {
+                renderResultScreen();
+            }
+            // Trigger MathJax rendering after content is loaded
+            if (typeof MathJax !== 'undefined') {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub, contentEl]);
+            }
+        }
+
+        // Function to render the initial start screen
+        function renderStartScreen() {
+            const startScreen = document.createElement('div');
+            startScreen.className = 'start-screen';
+            
+            startScreen.innerHTML = `
+                <div class="app-logo">
+                    <img src="https://raw.githubusercontent.com/syedirsad/CHAP1/main/logo.png" alt="NEET Physics Gujarati Logo" onerror="this.onerror=null;this.src='https://placehold.co/120x120/E0F2F7/000000?text=Logo';">
+                </div>
+                <h1 class="app-title">NEET Physics Quiz</h1>
+                <p class="app-subtitle">${language === 'english' 
+                    ? 'Test your physics knowledge in both English and Gujarati with this interactive quiz designed for NEET preparation' 
+                    : 'આ ઇન્ટરએક્ટિવ ક્વિઝ સાથે અંગ્રેજી અને ગુજરાતી બંનેમાં તમારા ભૌતિકશાસ્ત્રનું જ્ઞાન પરીક્ષણ કરો, જે NEET તૈયારી માટે રચાયેલ છે'}</p>
+                
+                <button class="action-button" id="start-btn">
+                    ${language === 'english' ? 'Start Quiz' : 'ક્વિઝ શરૂ કરો'}
+                </button>
+                
+                <button class="language-toggle" id="lang-toggle-start">
+                    ${language === 'english' ? 'ગુજરાતી' : 'English'}
+                </button>
+
+                <div class="community-section">
+                    <div class="community-title">${language === 'english' ? 'Join Our Community' : 'અમારા સમુદાયમાં જોડાઓ'}</div>
+                    <div class="community-links">
+                        <a href="https://chat.whatsapp.com/LGeExJ4a5562e13B04uuQm" target="_blank" rel="noopener noreferrer" class="community-link">
+                            <i>📱</i> WhatsApp
+                        </a>
+                        <a href="https://t.me/neet_physics_gujarati" target="_blank" rel="noopener noreferrer" class="community-link">
+                            <i>✈️</i> Telegram
+                        </a>
+                        <a href="https://instagram.com/neet_physics.gujarati" target="_blank" rel="noopener noreferrer" class="community-link">
+                            <i>📸</i> Instagram
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            contentEl.appendChild(startScreen);
+            
+            // Add event listeners for the start screen
+            document.getElementById('start-btn').addEventListener('click', () => {
+                currentState = 'quiz';
+                renderScreen();
+            });
+            document.getElementById('lang-toggle-start').addEventListener('click', toggleLanguage);
+        }
+
+        // Function to render the quiz question screen
+        function renderQuizScreen() {
+            const question = quizData[currentQuestionIndex];
+            // Correctly select the content object based on the current language
+            const questionContent = language === 'gujarati' ? question.gujarati : question.english; 
+            
+            const quizScreen = document.createElement('div');
+            
+            quizScreen.innerHTML = `
+                <div class="quiz-controls">
+                    <div class="question-count">
+                        ${language === 'english' ? 'Question' : 'પ્રશ્ન'} ${currentQuestionIndex + 1}/${quizData.length}
+                    </div>
+                    <button class="language-toggle" id="lang-toggle-quiz">
+                        ${language === 'english' ? 'ગુજરાતી' : 'English'}
+                    </button>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-text">${questionContent.question_text}</div>
+                    
+                    <div class="options-container" id="options-container">
+                        ${Object.entries(questionContent.options).map(([key, value]) => `
+                            <div class="option" data-option="${key.toUpperCase()}">
+                                <div class="option-key">${key.toUpperCase()}</div>
+                                <div class="option-text">${value}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <button class="action-button" id="next-btn" disabled>
+                    ${currentQuestionIndex === quizData.length - 1 
+                        ? (language === 'english' ? 'Finish Quiz' : 'ક્વિઝ સમાપ્ત કરો') 
+                        : (language === 'english' ? 'Next Question' : 'આગળનો પ્રશ્ન')}
+                </button>
+            `;
+            
+            contentEl.appendChild(quizScreen);
+            
+            // Add event listeners for the quiz screen
+            document.getElementById('lang-toggle-quiz').addEventListener('click', toggleLanguage);
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove selection from other options
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Select clicked option
+                    option.classList.add('selected');
+                    selectedOption = option.dataset.option; // Store the selected option (A, B, C, D)
+                    
+                    // Enable next button
+                    document.getElementById('next-btn').disabled = false;
+                });
+            });
+            
+            document.getElementById('next-btn').addEventListener('click', goToNextQuestion);
+        }
+
+        // Function to handle moving to the next question and checking the answer
+        function goToNextQuestion() {
+            // Check if answer is correct
+            const question = quizData[currentQuestionIndex];
+            if (selectedOption === question.answer) { // Compare with the correct answer from quizData
+                score++;
+            }
+            
+            // Move to next question or show results
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                selectedOption = null; // Reset selected option for the next question
+                renderScreen();
+            } else {
+                currentState = 'result';
+                renderScreen();
+            }
+        }
+
+        // Function to render the result screen
+        function renderResultScreen() {
+            const resultScreen = document.createElement('div');
+            resultScreen.className = 'result-container';
+            
+            resultScreen.innerHTML = `
+                <h2 class="result-title">${language === 'english' ? 'Quiz Completed!' : 'ક્વિઝ પૂર્ણ થઈ!'}</h2>
+                <div class="score-display">${score}/${quizData.length}</div>
+                <p>${language === 'english' 
+                    ? `You scored ${Math.round((score / quizData.length) * 100)}% on the physics quiz!` 
+                    : `તમે ભૌતિકશાસ્ત્ર ક્વિઝમાં ${Math.round((score / quizData.length) * 100)}% સ્કોર કર્યો!`}</p>
+                
+                <button class="action-button" id="restart-btn">
+                    ${language === 'english' ? 'Restart Quiz' : 'ફરીથી શરૂ કરો'}
+                </button>
+                
+                <div class="community-section">
+                    <div class="community-title">${language === 'english' ? 'Join Our Community' : 'અમારા સમુદાયમાં જોડાઓ'}</div>
+                    <div class="community-links">
+                        <a href="https://chat.whatsapp.com/LGeExJ4a5562e13B04uuQm" target="_blank" rel="noopener noreferrer" class="community-link">
+                            <i>📱</i> WhatsApp
+                        </a>
+                        <a href="https://t.me/neet_physics_gujarati" target="_blank" rel="noopener noreferrer" class="community-link">
+                            <i>✈️</i> Telegram
+                        </a>
+                        <a href="https://instagram.com/neet_physics.gujarati" target="_blank" rel="noopener noreferrer" class="community-link">
+                            <i>📸</i> Instagram
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            contentEl.appendChild(resultScreen);
+            
+            // Add event listener for the restart button
+            document.getElementById('restart-btn').addEventListener('click', () => {
+                currentState = 'start';
+                currentQuestionIndex = 0;
+                score = 0;
+                selectedOption = null;
+                renderScreen();
+            });
+        }
+
+        // Initialize the app when the window loads
+        window.onload = function () {
+            createCosmicBackground();
+            renderScreen();
+        };
+    </script>
+</body>
+</html>
